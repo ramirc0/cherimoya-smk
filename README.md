@@ -37,7 +37,7 @@ This installs the launcher env: Snakemake with its pixi and SLURM plugins. The r
 
 ```bash
 mkdir -p config/<run_id>
-cp config/config.atac.yaml.template config/<run_id>/config.yaml   # or .dnase / .chipseq-tf
+cp config/config.atac.yaml.template config/<run_id>/config.yaml   # or .dnase / .chipseq-tf / .procap
 cp config/samples.tsv.template config/<run_id>/samples.tsv
 pixi shell
 python workflow/scripts/make_folds.py

@@ -31,6 +31,7 @@ preprocess:
   paired_end: true
   fragments: false      # true if `signal` is a fragments file (macs3 -f FRAG)
   read_depth: false
+  rna5: null            # read1 | read2: paired-end RNA 5' ends (PRO-cap), one count per pair at that mate's 5' end
   pos_shift: 4          # Tn5 shift
   neg_shift: -4
   scale_factor: 1

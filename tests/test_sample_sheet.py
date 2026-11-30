@@ -171,6 +171,24 @@ def test_a_cell_of_several_alignment_files_is_pooled(tmp_path):
     assert re.search(r"-t lib1\.bam lib2\.bam$", macs3), macs3
 
 
+def test_rna5_counts_one_position_per_read_pair(tmp_path):
+    # In paired-end PRO-cap only one mate starts at the RNA's 5' end, so a
+    # pair gives one count there instead of one per mate.
+    code, out = _dry_run(
+        tmp_path,
+        {
+            "sample_id": "A",
+            "signal": "a.bam",
+            "peaks": "a.bed",
+            "overrides": "{preprocess.rna5: read2}",
+        },
+        {"sample_id": "B", "signal": "b.bam", "peaks": "b.bed"},
+    )
+    assert code == 0, out
+    assert "-mp --rna5 read2 " in _bam2bw(out, "A/A"), out
+    assert "-mp" not in _bam2bw(out, "B/B"), out
+
+
 def test_bigwig_control_needs_peaks(tmp_path):
     # macs3 reads BAM/fragments only, so it cannot use a bigWig control.
     code, out = _dry_run(

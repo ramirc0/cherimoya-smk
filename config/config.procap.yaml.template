@@ -1,0 +1,162 @@
+# Paired-end PRO-cap template. Model settings are the TF ChIP-seq template's.
+# Stranded (+/-) signal, no shift, no control. Copy to config/<run_id>/config.yaml.
+# Sample sheet: sample_id, signal, genome, peaks. `signal` is one BAM, or an
+# experiment's library BAMs as `lib1.bam,lib2.bam`, which bam2bw pools. Give
+# `peaks` (such as PINTS calls): macs3 does not model transcription start sites.
+# Only one mate of a pair starts at the RNA's 5' end, so `rna5` names it and
+# bam2bw puts one count per pair there, on that mate's strand.
+samples: config/samples.tsv
+outdir: results
+pixi_env: cherimoya
+random_state: 243746692  # seeds negatives, fit, attribute and marginalize
+run_id: default          # logs go under logs/<run_id>/; override per run to keep runs separate
+
+# CV folds. Every per-fold step (fit through marginalize) runs once per fold.
+# Fold JSONs (train/valid/test chrom splits) live in
+# resources/folds/<genome>/fold_<k>.json; generate them once per genome with
+# `python workflow/scripts/make_folds.py` (reads each genome's chrom.sizes).
+folds: [0]               # e.g. [0, 1, 2, 3, 4] for the full 5-fold CV
+
+# Per-assembly references. Each sample picks its genome via the `genome` column of
+# the sample sheet (multi-species data). Provide fasta + .fai + chrom.sizes per
+# genome under resources/refs/ (fai: `samtools faidx`; chrom.sizes: `cut -f1,2 fai`).
+genomes:
+  hg38:
+    fasta: resources/refs/hg38.fa
+    fai: resources/refs/hg38.fa.fai
+    chrom_sizes: resources/refs/hg38.chrom.sizes
+    gsize: hs             # macs3 -g (preset hs/mm or a bp number)
+    blacklist: resources/ENCFF356LFX.slop1057.bed   # optional BED of regions to exclude (fit, evaluate, attribute, marginalize)
+
+# macs3 + bam2bw. PRO-cap: stranded (+/-) tracks of RNA 5' ends, no shift, no control.
+preprocess:
+  unstranded: false     # stranded: separate + and - tracks
+  paired_end: true
+  fragments: false
+  read_depth: false
+  rna5: read2           # read1 | read2: the mate that starts at the RNA's 5' end (read2 in ENCODE PRO-cap)
+  pos_shift: 0          # no shift for PRO-cap
+  neg_shift: 0
+  scale_factor: 1
+  callpeaks_q: 0.05     # macs3 genome size (-g) is per-genome (config genomes.<g>.gsize)
+  macs3_extra: []       # extra macs3 callpeak flags
+
+peaks:
+  on_missing_contig: filter   # filter | fail — peaks on contigs absent from the FASTA
+
+# QC covariate plots (count_pearson vs each enabled covariate). n_fragments needs a
+# full scan of every BAM/fragments signal (skipped for bigWig inputs); turn it off
+# to skip both the scan and the plot.
+qc:
+  n_peaks: true
+  n_fragments: true
+  min_models: 10        # below this many models (samples x folds), skip the
+                        # distribution, outlier and covariate plots
+
+negatives:
+  bin_width: 0.02
+  max_n_perc: 0.1
+  beta: 0.5
+  in_window: 2114
+  out_window: 1000
+
+fit:
+  n_filters: 128
+  n_layers: 9
+  expansion: 2
+  residual_scale: 0.15
+  batch_size: 64
+  in_window: 2114
+  out_window: 1000
+  max_jitter: 500
+  negative_ratio: 0.25
+  reverse_complement: true
+  summits: false
+  max_epochs: 20
+  min_total_steps: 20000  # raises max_epochs to reach this; 0 disables
+  loss_weights: null      # [profile, count] replaces the learned weights
+  n_warmup_epochs: 2
+  early_stopping: null    # null trains all max_epochs
+  muon_lr: 0.025
+  muon_wd: 0.03
+  adam_lr: 0.001
+  adam_wd: 0.0
+  lw_lr: 0.001
+  lw_wd: 0.0
+  lw_momentum: 0.9
+  num_workers: 1
+  dtype: float32
+  device: cuda
+  compile: true
+  compile_mode: max-autotune-no-cudagraphs  # CUDA graph capture crashed intermittently; <=1% slower
+  # training/validation chroms come from the per-genome CV fold JSON.
+
+evaluate:
+  batch_size: 512
+  reverse_complement_average: false
+  dtype: float32
+  device: cuda
+  compile: true
+  compile_mode: max-autotune-no-cudagraphs  # CUDA graph capture crashed intermittently; same outputs
+  # eval chroms come from the per-genome CV fold JSON (the fold's test set); windows are fit's.
+
+attribute:
+  algorithm: deep_lift_shap   # or saturation_mutagenesis
+  output: logcounts       # logcounts | profile head
+  group: 0                # signal group of that head
+  attr_window: 400        # saved central slice
+  n_shuffles: 20          # deep_lift_shap references per locus
+  warning_threshold: 0.001
+  batch_size: 64
+  dtype: float32
+  device: cuda
+  compile: false          # saturation_mutagenesis only
+  compile_mode: max-autotune-no-cudagraphs  # CUDA graph capture crashed intermittently; <=1% slower
+  # loci are all peaks on the fold's train + valid chroms; in_window is fit's.
+
+seqlets:                  # recursive_seqlets on attribute's outputs
+  threshold: 0.01         # p-value cutoff for seqlet cores
+  min_seqlet_len: 4
+  max_seqlet_len: 25
+  additional_flanks: 3    # bp added on each side
+  n_bins: 1000            # histogram bins for the null distribution
+
+annotate:                 # TomTom nearest motifs per seqlet
+  motifs: resources/motifs/JASPAR2026_CORE_non-redundant_pfms_meme.txt   # MEME motif database
+  n_score_bins: 100
+  n_median_bins: 1000
+  n_target_bins: 100      # target hashing bins; 0 gives exact p-values
+  n_cache: 250
+  n_nearest: 1            # motifs per seqlet (extra ones add columns)
+  reverse_complement: true
+
+modisco:                  # TF-MoDISco motifs on attribute's outputs
+  n_seqlets: 100000       # max seqlets per metacluster
+  n_leiden: 2             # Leiden runs, one seed each
+  window: 400             # central bp of each locus used for discovery
+  size: 20                # seqlet core size
+  trim_size: 30           # pattern trim size
+  seqlet_flank_size: 5
+  initial_flank_to_add: 10
+  final_flank_to_add: 0
+  target_seqlet_fdr: 0.05
+  min_metacluster_size: 100
+  n_leiden_iterations: -1 # -1 runs until stable
+  final_min_cluster_size: 20
+
+modisco_report:           # HTML report; matches patterns to annotate.motifs
+  n_matches: 3            # TomTom matches per pattern
+  n_examples: 10          # seqlet quantiles shown per pattern
+  trim_threshold: 0.3     # logo trim, fraction of max per-position score
+  lite: false             # true uses memelite; matches differ from MEME tomtom
+
+marginalize:              # motif insertion report per fold's model
+  n_loci: 100             # negatives used, in file order unless shuffle
+  shuffle: false
+  attributions: false     # also DeepLIFT/SHAP before and after (slow)
+  minimal: true           # false also plots the outputs before and after
+  batch_size: 512
+  device: cuda
+  compile: true
+  compile_mode: max-autotune-no-cudagraphs  # CUDA graph capture crashed intermittently; same outputs
+  # loci are the negatives on the fold's train chroms; motifs are annotate's; in_window is fit's.

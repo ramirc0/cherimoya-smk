@@ -22,7 +22,7 @@ Each run keeps its inputs in `config/<run_id>/`. A run_id is the start date, the
 
 ```bash
 mkdir -p config/<run_id>
-cp config/config.atac.yaml.template config/<run_id>/config.yaml   # or .dnase / .chipseq-tf
+cp config/config.atac.yaml.template config/<run_id>/config.yaml   # or .dnase / .chipseq-tf / .procap
 cp config/samples.tsv.template config/<run_id>/samples.tsv
 ```
 
@@ -51,13 +51,14 @@ For example, a fragments file that an upstream pipeline already shifted by +4/âˆ
 
 ### Config
 
-Start from one of the three templates:
+Start from one of the four templates:
 
 | template | tracks | shift | control |
 |----------|--------|-------|---------|
 | `config.atac.yaml.template` | unstranded, paired-end | Tn5 +4/-4 | none |
 | `config.dnase.yaml.template` | unstranded, single-end | none | none |
 | `config.chipseq-tf.yaml.template` | stranded (+, -) | none | input |
+| `config.procap.yaml.template` | stranded (+, -), paired-end, one count per pair (`preprocess.rna5`) | none | none |
 
 Model and preprocessing defaults match `cherimoya_cli/defaults.py` at the pinned cherimoya commit. `folds:` picks which CV folds to run, such as `[0]` or `[0, 1, 2, 3, 4]`. `random_state` seeds the negatives, fit, attribute and marginalize.
 

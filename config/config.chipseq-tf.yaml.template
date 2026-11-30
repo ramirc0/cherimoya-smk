@@ -35,6 +35,7 @@ preprocess:
   paired_end: false
   fragments: false
   read_depth: false
+  rna5: null            # read1 | read2: paired-end RNA 5' ends (PRO-cap), one count per pair at that mate's 5' end
   pos_shift: 0          # no shift for ChIP
   neg_shift: 0
   scale_factor: 1

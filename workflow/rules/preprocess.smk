@@ -86,10 +86,11 @@ def _bam2bw_extra(sample):
     -------
     list of str
         Flags `-u`, `-f` and `-r`, each when `preprocess.unstranded`,
-        `preprocess.fragments` or `preprocess.read_depth` is set.
+        `preprocess.fragments` or `preprocess.read_depth` is set. Then
+        `-mp --rna5 <mate>` when `preprocess.rna5` names a mate.
     """
     pp = config_of(sample)["preprocess"]
-    return [
+    flags = [
         flag
         for flag, on in [
             ("-u", pp["unstranded"]),
@@ -98,6 +99,9 @@ def _bam2bw_extra(sample):
         ]
         if on
     ]
+    if pp["rna5"]:
+        flags += ["-mp", "--rna5", pp["rna5"]]
+    return flags
 
 
 # Convert the signal BAM/fragments to a bigWig (stranded -> (+, -) pair).
