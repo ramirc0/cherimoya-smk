@@ -86,7 +86,8 @@ def _paths(cell):
     Parameters
     ----------
     cell : str
-        One file, or a comma-separated (+, -) bigWig pair.
+        One file, comma-separated BAM/fragments files to pool, or a
+        comma-separated (+, -) bigWig pair.
 
     Returns
     -------
@@ -213,21 +214,39 @@ for _cell in sorted({cell for cell in OVERRIDES_OF.values() if cell}):
             f"{len(_bad_overrides)} sample(s) give `overrides` this run cannot "
             f"take (e.g. {_bad_overrides[:3]}). {error}"
         )
-# Each cell is (number of files, all bigWig): one BAM/fragments file for bam2bw,
-# or pre-built bigWigs. A stranded run takes those as a (+, -) pair,
-# `plus.bw,minus.bw`, since one bigWig cannot be split into strands.
-_SHAPES = {(1, False), (2, True)} if STRANDED else {(1, False), (1, True)}
+def _enters(cell):
+    """Check whether the run can take a `signal` or `control` cell.
+
+    Parameters
+    ----------
+    cell : str
+        One file or several, comma-separated.
+
+    Returns
+    -------
+    bool
+        True for BAM/fragments files, which bam2bw pools into one track or
+        one (+, -) pair. True for pre-built bigWigs when they are the run's
+        tracks: a (+, -) pair in a stranded run, since one bigWig cannot be
+        split into strands, and one bigWig otherwise. False for a mix.
+    """
+    built = [_is_bigwig(path) for path in _paths(cell)]
+    if not any(built):
+        return True
+    return all(built) and len(built) == (2 if STRANDED else 1)
+
+
 _bad_tracks = [s for s in SAMPLES if any(
-    cell and (len(_paths(cell)), _is_bigwig(cell)) not in _SHAPES
-    for cell in (SIGNAL_OF[s], CONTROL_OF.get(s)))]
+    cell and not _enters(cell) for cell in (SIGNAL_OF[s], CONTROL_OF.get(s)))]
 if _bad_tracks:
     raise WorkflowError(
         f"{len(_bad_tracks)} sample(s) give a signal or control this run cannot "
         f"take (e.g. {_bad_tracks[:3]}). " + (
-            "A stranded run takes a BAM/fragments file, which bam2bw splits "
-            "into strands, or a pre-built (+, -) bigWig pair written as "
+            "A stranded run takes BAM/fragments files, which bam2bw pools and "
+            "splits into strands, or a pre-built (+, -) bigWig pair written as "
             "`plus.bw,minus.bw`." if STRANDED else
-            "An unstranded run takes one BAM/fragments file or bigWig.")
+            "An unstranded run takes BAM/fragments files, which bam2bw pools, "
+            "or one bigWig.")
     )
 # macs3 reads BAM/fragments files only, so a bigWig signal or control needs
 # provided peaks.
@@ -523,18 +542,18 @@ def macs3_control_input(wildcards):
     Returns
     -------
     list of str
-        The sample's control. Empty when it has none.
+        The files of the sample's control. Empty when it has none.
     """
     ctl = CONTROL_OF.get(wildcards.sample)
-    return [ctl] if ctl else []
+    return _paths(ctl) if ctl else []
 
 
 def macs3_format(wildcards):
     """Return the macs3 `-f` format of a sample's signal.
 
-    `FRAG` when `preprocess.fragments` is set. Otherwise the signal's file
-    extension without `.gz`, upper-cased, with `PE` appended for paired-end
-    data.
+    `FRAG` when `preprocess.fragments` is set. Otherwise the file extension
+    of the signal's first file without `.gz`, upper-cased, with `PE` appended
+    for paired-end data.
 
     Parameters
     ----------
@@ -549,7 +568,7 @@ def macs3_format(wildcards):
     pp = config_of(wildcards.sample)["preprocess"]
     if pp["fragments"]:
         return "FRAG"
-    fname = SIGNAL_OF[wildcards.sample]
+    fname = _paths(SIGNAL_OF[wildcards.sample])[0]
     ext = fname.split(".")[-2] if fname.endswith(".gz") else fname.split(".")[-1]
     ext = ext.upper()
     if pp["paired_end"]:

@@ -35,9 +35,9 @@ The sheet is a TSV with one row per sample:
 | column      | required | meaning |
 |-------------|----------|---------|
 | `sample_id` | yes      | output name |
-| `signal`    | yes      | BAM, fragments file, or a prebuilt bigWig (`.bw`/`.bigwig`). A stranded run takes prebuilt tracks as a (+, -) pair, `plus.bw,minus.bw` |
+| `signal`    | yes      | BAM, fragments file, or a prebuilt bigWig (`.bw`/`.bigwig`). Several BAMs or fragments files, written `lib1.bam,lib2.bam`, are pooled into one track. A stranded run takes prebuilt tracks as a (+, -) pair, `plus.bw,minus.bw` |
 | `genome`    | yes      | a key under `genomes:` in config |
-| `control`   | no       | control BAM, or prebuilt bigWigs as for `signal`. Fed to the model. A BAM also goes to `macs3 -c` |
+| `control`   | no       | control BAMs, or prebuilt bigWigs, as for `signal`. Fed to the model. A BAM also goes to `macs3 -c` |
 | `peaks`     | no       | narrowPeak. If empty, macs3 calls peaks from the BAM |
 | `overrides` | no       | settings of this row that replace the config's, as `{key: value}` with dotted config keys |
 

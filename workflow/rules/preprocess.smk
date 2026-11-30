@@ -31,7 +31,7 @@ rule prep_peaks:
 # Call peaks with macs3 when a sample provides no peak file.
 rule macs3:
     input:
-        signal=lambda wc: SIGNAL_OF[wc.sample],
+        signal=lambda wc: _paths(SIGNAL_OF[wc.sample]),
         control=macs3_control_input,
     output:
         peaks=f"{OUTDIR}/{{sample}}/{{sample}}_peaks.narrowPeak",
@@ -103,7 +103,7 @@ def _bam2bw_extra(sample):
 # Convert the signal BAM/fragments to a bigWig (stranded -> (+, -) pair).
 rule bam2bw:
     input:
-        signal=lambda wc: SIGNAL_OF[wc.sample],
+        signal=lambda wc: _paths(SIGNAL_OF[wc.sample]),
         sizes=lambda wc: chrom_sizes_of(wc.sample),
     output:
         bw=(
@@ -145,7 +145,7 @@ rule bam2bw:
 # Only built for samples with a control; no scale factor, matching cherimoya.
 rule bam2bw_control:
     input:
-        control=lambda wc: CONTROL_OF[wc.sample],
+        control=lambda wc: _paths(CONTROL_OF[wc.sample]),
         sizes=lambda wc: chrom_sizes_of(wc.sample),
     output:
         bw=(
@@ -184,7 +184,7 @@ rule bam2bw_control:
 # Fragment count of the signal, the depth QC covariate (full scan).
 rule count_fragments:
     input:
-        signal=lambda wc: SIGNAL_OF[wc.sample],
+        signal=lambda wc: _paths(SIGNAL_OF[wc.sample]),
     output:
         n_fragments=f"{OUTDIR}/{{sample}}/{{sample}}.n_fragments.txt",
     params:

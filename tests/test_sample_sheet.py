@@ -145,6 +145,7 @@ def test_stranded_run_takes_a_prebuilt_pair_without_control(tmp_path):
         (True, "x.bw"),  # one bigWig cannot be split into strands
         (True, "x.bam,neg.bw"),  # a pair must be two bigWigs
         (False, "pos.bw,neg.bw"),  # an unstranded run takes one track
+        (False, "x.bam,y.bw"),  # bam2bw cannot pool a bigWig
     ],
 )
 def test_rejects_a_signal_the_run_cannot_take(tmp_path, stranded, signal):
@@ -153,6 +154,21 @@ def test_rejects_a_signal_the_run_cannot_take(tmp_path, stranded, signal):
     )
     assert code != 0
     assert "cannot take" in out, out
+
+
+def test_a_cell_of_several_alignment_files_is_pooled(tmp_path):
+    # An experiment's libraries stay separate BAMs. bam2bw sums them into one
+    # track, and macs3 calls peaks on all of them.
+    code, out = _dry_run(
+        tmp_path, {"signal": "lib1.bam, lib2.bam", "control": "ctl1.bam,ctl2.bam"}
+    )
+    assert code == 0, out
+    assert re.search(r"lib1\.bam lib2\.bam$", _bam2bw(out, "S/S")), out
+    assert re.search(r"ctl1\.bam ctl2\.bam$", _bam2bw(out, "S/S.control")), out
+    macs3 = next(block for block in out.split("\n\n") if "macs3 callpeak" in block)
+    assert "-c ctl1.bam ctl2.bam " in macs3, macs3
+    assert "-f BAM " in macs3, macs3
+    assert re.search(r"-t lib1\.bam lib2\.bam$", macs3), macs3
 
 
 def test_bigwig_control_needs_peaks(tmp_path):
