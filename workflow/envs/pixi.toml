@@ -54,7 +54,7 @@ tk = "==8.6.13"
 tzdata = "==2026e"
 wheel = "==0.48.0"
 zstd = "==1.5.7"
-firefox = "==159.0"
+firefox = "==161.0"
 geckodriver = "==0.37.1"
 
 [feature.cherimoya.pypi-dependencies]
@@ -93,8 +93,8 @@ torchinfo = "==1.8.0"
 torchmetrics = "==1.9.0"
 typing-extensions = "==4.16.0"
 yarl = "==1.25.1"
-great-tables = "==1.1.0"
-selenium = "==4.52.0"
+great-tables = "==1.2.0"
+selenium = "==4.54.0"
 isal = "==1.9.1"
 
 # Plot rules only save figures. Without this, a job that inherits DISPLAY picks a GUI backend.
