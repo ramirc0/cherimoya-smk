@@ -73,7 +73,7 @@ idna = "==3.20"
 iniconfig = "==2.3.1"
 lightning-utilities = "==0.15.3"
 lightning = "==2.6.6"
-macs3 = { git = "https://github.com/macs3-project/MACS.git", rev = "ebdc4417ab304b2cd9e00486800e6f349d06ef9c" }
+macs3 = { git = "https://github.com/macs3-project/MACS.git", rev = "1479c3c17eb2b4b0594f390d819395a0930c0bab" }
 mpmath = "==1.3.0"
 multidict = "==7.2.1"
 networkx = "==3.7"
