@@ -61,11 +61,11 @@ def main():
     from matplotlib.ticker import MaxNLocator
     from matplotlib.transforms import offset_copy
 
-    pk.use("zed")
-    zed = pk.PALETTES["zed"].colors
+    pk.use("chalk")
+    chalk = pk.PALETTES["chalk"].colors
     center_styles = {
-        "median": {"color": zed["red"]},
-        "mean": {"color": zed["blue"], "linestyle": "--"},
+        "median": {"color": chalk["red"]},
+        "mean": {"color": chalk["blue"], "linestyle": "--"},
     }
     # Value pills sit side by side under each panel title, so each names its line
     # and no legend is needed.
@@ -111,7 +111,7 @@ def main():
                             transform=ax.transAxes,
                             ha="center",
                             va="center",
-                            color=zed["k50"],
+                            color=chalk["dark_gray"],
                         )
                         ax.set_axis_off()
                         continue
@@ -119,13 +119,13 @@ def main():
                         data=df,
                         x=metric,
                         kde=df[metric].nunique() > 1,
-                        color=zed["k20"],
+                        color=chalk["light_gray"],
                         linewidth=0,
                         ax=ax,
                     )
                     # histplot draws the KDE in the bar color and ignores line_kws color.
                     for line in ax.lines:
-                        line.set_color(zed["black"])
+                        line.set_color(chalk["near_black"])
                     for stat, style in center_styles.items():
                         value = getattr(df[metric], stat)()
                         ax.axvline(value, **style)

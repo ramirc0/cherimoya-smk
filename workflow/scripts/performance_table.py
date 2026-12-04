@@ -34,12 +34,17 @@ def main():
     """Write one row per metric with its spread across models."""
     args = build_parser().parse_args()
 
+    import matplotlib as mpl
     import poikilos as pk
     import polars as pl
     from great_tables import GT
+    from matplotlib.font_manager import FontProperties
 
-    # Match the zed figures' fonts and sizes.
-    zed = pk.rc_params("zed")
+    pk.use("chalk")
+    font_size = mpl.rcParams["font.size"]
+    title_size = FontProperties(
+        size=mpl.rcParams["figure.titlesize"]
+    ).get_size_in_points()
 
     # evaluate.py writes "nan" when a metric is undefined. Read as text, since a
     # column of only "nan" would infer as str, then count NaN as missing.
@@ -98,11 +103,11 @@ def main():
             "Lower is better for NLL, Jensen-Shannon and MSE. Higher is better "
             "for the rest. NaN counts models where the metric is undefined."
         )
-        .opt_table_font(font=[*zed["font.sans-serif"], "sans-serif"])
+        .opt_table_font(font=[*mpl.rcParams["font.sans-serif"], "sans-serif"])
         .tab_options(
-            table_font_size=f"{zed['font.size']}pt",
-            heading_title_font_size=f"{zed['figure.titlesize']}pt",
-            heading_subtitle_font_size=f"{zed['font.size']}pt",
+            table_font_size=f"{font_size}pt",
+            heading_title_font_size=f"{title_size}pt",
+            heading_subtitle_font_size=f"{font_size}pt",
         )
     )
     table.write_raw_html(args.output, make_page=True)

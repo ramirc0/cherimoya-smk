@@ -29,7 +29,7 @@ def main():
     import poikilos as pk
     import polars as pl
 
-    pk.use("zed")
+    pk.use("chalk")
 
     bed = pl.read_csv(
         args.seqlets,

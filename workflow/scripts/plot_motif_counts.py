@@ -34,7 +34,7 @@ def main():
     import poikilos as pk
     import polars as pl
 
-    pk.use("zed")
+    pk.use("chalk")
 
     counts = pl.read_csv(args.counts, separator="\t")
     total = counts["count"].sum()

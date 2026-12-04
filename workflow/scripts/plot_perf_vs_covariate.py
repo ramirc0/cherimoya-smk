@@ -50,8 +50,8 @@ def main():
     import pandas as pd
     import poikilos as pk
 
-    pk.use("zed")
-    zed = pk.PALETTES["zed"].colors
+    pk.use("chalk")
+    chalk = pk.PALETTES["chalk"].colors
 
     df = pd.read_csv(args.metrics, sep="\t").dropna(
         subset=[args.covariate, args.metric]
@@ -62,7 +62,7 @@ def main():
     rho = np.corrcoef(np.argsort(np.argsort(x)), np.argsort(np.argsort(y)))[0, 1]
 
     fig, ax = plt.subplots(figsize=(5, 4))
-    ax.scatter(x, y, s=1.5**2, c=zed["silver"], linewidths=0.15)
+    ax.scatter(x, y, s=1.5**2, c=chalk["light_gray"], linewidths=0.15)
 
     # Binned median trend on a log-x grid (depth/peaks span orders of magnitude).
     lx = np.log10(x)
@@ -74,7 +74,7 @@ def main():
         if m.sum() >= 5:
             centers.append(10 ** ((edges[b] + edges[b + 1]) / 2))
             meds.append(np.median(y[m]))
-    ax.plot(centers, meds, color=zed["red"], marker="o", label="binned median")
+    ax.plot(centers, meds, color=chalk["red"], marker="o", label="binned median")
 
     group, name, unit = METRICS[args.metric]
     covariate = COVARIATE_LABELS.get(args.covariate, args.covariate)

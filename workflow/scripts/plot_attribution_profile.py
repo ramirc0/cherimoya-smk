@@ -35,8 +35,8 @@ def main():
     import numpy
     import poikilos as pk
 
-    pk.use("zed")
-    zed = pk.PALETTES["zed"].colors
+    pk.use("chalk")
+    chalk = pk.PALETTES["chalk"].colors
 
     X = numpy.load(args.ohe_filename)["arr_0"]
     X_attr = numpy.load(args.attr_filename)["arr_0"]
@@ -47,7 +47,7 @@ def main():
     fig, ax = plt.subplots(figsize=(4.5, 3))
     ax.plot(pos, numpy.abs(attr).mean(axis=0), label="Mean absolute")
     ax.plot(pos, attr.mean(axis=0), label="Mean")
-    ax.axhline(0, color=zed["k20"], linewidth=0.25, zorder=0)
+    ax.axhline(0, color=chalk["light_gray"], linewidth=0.25, zorder=0)
     ax.set_xlabel("Position from peak center (bp)")
     ax.set_ylabel("Attribution")
     ax.set_title(f"{args.sample} (n={attr.shape[0]:,} peaks)".strip())

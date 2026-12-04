@@ -47,7 +47,7 @@ def main():
     import pandas as pd
     import poikilos as pk
 
-    pk.use("zed")
+    pk.use("chalk")
 
     df = pd.read_csv(args.history, sep="\t")
     metrics = [m for m in METRICS if m in df.columns]

@@ -67,7 +67,7 @@ def main():
     import polars as pl
     from matplotlib.colors import PowerNorm
 
-    pk.use("zed")
+    pk.use("chalk")
 
     frames = []
     for path in args.counts:

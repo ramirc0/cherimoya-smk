@@ -39,8 +39,8 @@ def main():
     import poikilos as pk
     from heatscatter import heatscatter
 
-    pk.use("zed")
-    zed = pk.PALETTES["zed"].colors
+    pk.use("chalk")
+    chalk = pk.PALETTES["chalk"].colors
 
     df = pd.read_csv(args.counts, sep="\t")
     x = df["obs_logcount"].to_numpy(float)
@@ -51,7 +51,7 @@ def main():
     heatscatter(ax, x, y, size=2)
 
     lo, hi = min(x.min(), y.min()), max(x.max(), y.max())
-    ax.plot([lo, hi], [lo, hi], color=zed["black"], label="y = x")
+    ax.plot([lo, hi], [lo, hi], color=chalk["near_black"], label="y = x")
 
     ax.set_xlabel("observed log-counts")
     ax.set_ylabel("predicted log-counts")

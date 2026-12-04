@@ -45,8 +45,8 @@ def main():
     import pandas as pd
     import poikilos as pk
 
-    pk.use("zed")
-    zed = pk.PALETTES["zed"].colors
+    pk.use("chalk")
+    chalk = pk.PALETTES["chalk"].colors
 
     df = pd.read_csv(args.metrics, sep="\t").dropna(subset=[args.metric])
     df = df.sort_values(args.metric, ascending=True).reset_index(drop=True)
@@ -60,15 +60,17 @@ def main():
     fig, ax = plt.subplots(figsize=(6, 3.6))
     rank = np.arange(len(df))
     # Ranked points overlap into a curve, which white marker edges would wash out.
-    ax.scatter(rank[~is_out], y[~is_out], c=zed["silver"], linewidths=0, label="pass")
+    ax.scatter(
+        rank[~is_out], y[~is_out], c=chalk["light_gray"], linewidths=0, label="pass"
+    )
     ax.scatter(
         rank[is_out],
         y[is_out],
-        c=zed["red"],
+        c=chalk["red"],
         linewidths=0,
         label=f"outlier (< {fence:.2f})",
     )
-    ax.axhline(fence, color=zed["red"], linestyle="--")
+    ax.axhline(fence, color=chalk["red"], linestyle="--")
     ax.set_xlabel(f"models ranked by {args.metric}")
     ax.set_ylabel(args.metric)
     ax.set_title(f"{args.metric}: {int(is_out.sum())} of {len(df)} below Tukey fence")
