@@ -147,7 +147,7 @@ rule modisco_report:
     benchmark:
         f"{BENCHDIR}/modisco_report/{{sample}}.fold_{{fold}}.tsv"
     software:
-        pixi(workspace="../envs", env="modisco-report", locked=True)
+        pixi(manifest="../envs/pixi.toml", env="modisco-report", locked=True)
     shell:
         r"""
         exec &> >(tee {log:q})
