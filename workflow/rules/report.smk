@@ -149,6 +149,8 @@ rule performance_table:
     output:
         table=f"{OUTDIR}/report/performance_summary.html",
         table_png=f"{OUTDIR}/report/performance_summary.png",
+    params:
+        split=lambda wildcards: config["evaluate"]["split"],
     log:
         f"{LOGDIR}/performance_table/all.log",
     benchmark:
@@ -162,6 +164,7 @@ rule performance_table:
         python {workflow.basedir:q}/scripts/performance_table.py \
             -i {input.performance:q} \
             -o {output.table:q} \
+            --split {params.split:q} \
             --png {output.table_png:q}
 
         sync {output:q}

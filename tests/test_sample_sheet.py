@@ -333,3 +333,53 @@ def test_rejects_overrides_the_run_cannot_take(tmp_path, cell, reason):
     assert code != 0
     assert "`overrides`" in out, out
     assert reason in out, out
+
+
+def _evaluate_on(split):
+    """Return `extra` config that evaluates on `split` of each fold."""
+    template = yaml.safe_load(
+        (ROOT / "config" / "config.chipseq-tf.yaml.template").read_text()
+    )
+    return {"evaluate": {**template["evaluate"], "split": split}}
+
+
+def test_evaluate_defaults_to_the_test_chroms(tmp_path):
+    code, out = _dry_run(tmp_path, {"signal": "x.bam", "peaks": "p.narrowPeak"})
+    assert code == 0, out
+    evaluate = _command(out, "evaluate.py")
+    assert re.search(r"--chroms chr3\b", evaluate), evaluate
+
+
+def test_evaluate_split_valid_takes_the_validation_chroms(tmp_path):
+    code, out = _dry_run(
+        tmp_path,
+        {"signal": "x.bam", "peaks": "p.narrowPeak"},
+        extra=_evaluate_on("valid"),
+    )
+    assert code == 0, out
+    evaluate = _command(out, "evaluate.py")
+    assert re.search(r"--chroms chr2\b", evaluate), evaluate
+    assert "chr3" not in evaluate, evaluate
+
+
+def test_evaluate_split_rejects_other_values(tmp_path):
+    code, out = _dry_run(
+        tmp_path,
+        {"signal": "x.bam", "peaks": "p.narrowPeak"},
+        extra=_evaluate_on("train"),
+    )
+    assert code != 0
+    assert "evaluate.split" in out, out
+
+
+def test_evaluate_split_holds_for_the_whole_run(tmp_path):
+    code, out = _dry_run(
+        tmp_path,
+        {
+            "signal": "x.bam",
+            "peaks": "p.narrowPeak",
+            "overrides": "{evaluate.split: valid}",
+        },
+    )
+    assert code != 0
+    assert "holds for the whole run" in out, out

@@ -26,6 +26,10 @@ if "references" in config:
 FOLDS = [str(f) for f in config["folds"]]   # CV folds; every per-fold rule fans out over them
 if "folds" in config["attribute"]:
     raise WorkflowError("attribute.folds was removed; interpretation runs on every fold in `folds`.")
+if config["evaluate"]["split"] not in ("test", "valid"):
+    raise WorkflowError(
+        f"evaluate.split is {config['evaluate']['split']!r}; it takes `test` or `valid`."
+    )
 # Stranded runs emit a (+, -) bigWig pair per signal/control (one group of 2);
 # unstranded runs emit a single track. The single gate for the whole workflow.
 STRANDED = not config["preprocess"]["unstranded"]
@@ -117,7 +121,7 @@ def _is_bigwig(cell):
 # the env or feed the run-level plots. A row's `overrides` cannot set them.
 RUN_LEVEL = {
     "samples", "outdir", "run_id", "pixi_env", "folds", "genomes", "qc",
-    "preprocess.unstranded", "annotate.motifs",
+    "preprocess.unstranded", "annotate.motifs", "evaluate.split",
 }
 _KINDS = {bool: "bool", int: "number", float: "number", str: "string", list: "list"}
 
@@ -661,8 +665,9 @@ def fit_flags(sample, fold):
 def eval_flags(sample, fold):
     """Return the evaluate.py flag tokens from the sample's `evaluate` settings.
 
-    Eval chroms are the test set of the sample's genome CV fold. Windows and
-    summits are fit's, as the CLI's evaluate inherits them.
+    Eval chroms are the `evaluate.split` set (`test` or `valid`) of the
+    sample's genome CV fold. Windows and summits are fit's, as the CLI's
+    evaluate inherits them.
 
     Parameters
     ----------
@@ -685,7 +690,7 @@ def eval_flags(sample, fold):
         "--dtype", e["dtype"],
         "--device", e["device"],
         "--compile_mode", e["compile_mode"],
-        *_list_flag("chroms", _fold(sample, fold)["test"]),
+        *_list_flag("chroms", _fold(sample, fold)[config["evaluate"]["split"]]),
     ]
     if STRANDED:
         flags.append("--stranded")

@@ -50,5 +50,6 @@ def test_bare_config_reads_hold_for_the_whole_run():
         "qc",
         "preprocess.unstranded",
         "annotate.motifs",
+        "evaluate.split",
         "attribute",  # only to reject the removed `attribute.folds`
     }

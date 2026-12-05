@@ -25,6 +25,12 @@ def build_parser():
     )
     parser.add_argument("-o", "--output", required=True, help="Destination HTML.")
     parser.add_argument(
+        "--split",
+        choices=["test", "valid"],
+        default="test",
+        help="Chromosome set of each fold that the models were evaluated on.",
+    )
+    parser.add_argument(
         "--png", required=True, help="Destination PNG, rendered in headless Firefox."
     )
     return parser
@@ -81,7 +87,10 @@ def main():
         GT(summary, rowname_col="name", groupname_col="group")
         .tab_header(
             title="Model performance",
-            subtitle=f"{len(args.performance):,} models, on each fold's test chromosomes",
+            subtitle=(
+                f"{len(args.performance):,} models, on each fold's "
+                f"{'validation' if args.split == 'valid' else 'test'} chromosomes"
+            ),
         )
         .cols_hide("metric")
         .cols_move_to_start(["count", "null_count"])

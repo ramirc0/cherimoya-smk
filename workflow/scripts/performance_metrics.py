@@ -1,7 +1,8 @@
 """Display labels for the metrics in evaluate.py's performance TSV.
 
 Each metric maps to (group, name, unit), in report order. "Peaks" are the
-fold's test-chrom peaks; "all loci" adds its test-chrom negatives.
+fold's peaks on the evaluated chroms (config `evaluate.split`); "all loci"
+adds its negatives there.
 """
 
 METRICS = {
