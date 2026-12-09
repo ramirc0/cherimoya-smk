@@ -56,7 +56,7 @@ Start from one of the four templates:
 | template | tracks | shift | control |
 |----------|--------|-------|---------|
 | `config.atac.yaml.template` | unstranded, paired-end | Tn5 +4/-4 | none |
-| `config.dnase.yaml.template` | unstranded, single-end | none | none |
+| `config.dnase.yaml.template` | unstranded, single-end | 0/+1 | none |
 | `config.chipseq-tf.yaml.template` | stranded (+, -) | none | input |
 | `config.procap.yaml.template` | stranded (+, -), paired-end, one count per pair (`preprocess.rna5`) | none | none |
 

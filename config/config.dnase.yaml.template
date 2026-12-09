@@ -1,5 +1,5 @@
 # DNase-seq / accessibility template (cherimoya "DNase-seq" recipe).
-# One unstranded signal track, single-end, no shift, no control. Copy to config/<run_id>/config.yaml.
+# One unstranded signal track, single-end, 0/+1 shift, no control. Copy to config/<run_id>/config.yaml.
 #   https://cherimoya.readthedocs.io/en/latest/recipes/dnaseq.html
 # Sample sheet: sample_id, signal (BAM/bigWig), genome, [peaks]. No control.
 # (ATAC is the same but paired-end with the Tn5 +4/-4 shift -> config.atac.yaml.template.)
@@ -26,15 +26,15 @@ genomes:
     gsize: hs             # macs3 -g (preset hs/mm or a bp number)
     blacklist: resources/ENCFF356LFX.slop1057.bed   # optional BED of regions to exclude (fit, evaluate, attribute, marginalize)
 
-# macs3 + bam2bw. DNase: unstranded single track, single-end, no shift.
+# macs3 + bam2bw. DNase: unstranded single track, single-end, 0/+1 shift.
 preprocess:
   unstranded: true
   paired_end: false
   fragments: false
   read_depth: false
   rna5: null            # read1 | read2: paired-end RNA 5' ends (PRO-cap), one count per pair at that mate's 5' end
-  pos_shift: 0          # no shift for DNase
-  neg_shift: 0
+  pos_shift: 0          # DNase: 0 on + strand reads, +1 on - strand reads
+  neg_shift: 1
   scale_factor: 1
   callpeaks_q: 0.05     # macs3 genome size (-g) is per-genome (config genomes.<g>.gsize)
   macs3_extra: [--nomodel, --extsize, 150]  # single-end DNase has no modelable fragment size
