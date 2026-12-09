@@ -51,8 +51,8 @@ def torch_threads_after_numba(setup):
 
 
 @needs_spare_cpus
-def test_numba_resizes_torch_threads_without_a_cap():
-    assert torch_threads_after_numba("import torch; torch.set_num_threads(2)") > 2
+def test_numba_keeps_torch_threads_without_a_cap():
+    assert torch_threads_after_numba("import torch; torch.set_num_threads(2)") == 2
 
 
 @needs_spare_cpus

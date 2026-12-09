@@ -51,6 +51,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/wheel-0.48.0-pyhd8ed1ab_0.conda
       - pypi: git+https://github.com/jmschrei/cherimoya.git?rev=05e730d32e89db1ca949448e4804de53e1d75bbd#05e730d32e89db1ca949448e4804de53e1d75bbd
+      - pypi: git+https://github.com/jmschrei/tangermeme.git?rev=9b98744303034212be75cfdeaf746f503ea74541#9b98744303034212be75cfdeaf746f503ea74541
       - pypi: git+https://github.com/kundajelab/tfmodisco.git?rev=48e0f87e08bcc6bff973d6cd6b08ad6a94f3eb51#48e0f87e08bcc6bff973d6cd6b08ad6a94f3eb51
       - pypi: git+https://github.com/macs3-project/MACS.git?rev=1479c3c17eb2b4b0594f390d819395a0930c0bab#1479c3c17eb2b4b0594f390d819395a0930c0bab
       - pypi: https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl
@@ -130,7 +131,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/8b/19/56f6907c420c54c7c81a648a266bd047882515fd5182ad432d5e6ca2d545/zarr-3.4.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/8d/59/b4572118e098ac8e46e399a1dd0f2d85403ce8bbaad9ec79373ed6badaf9/PySocks-1.7.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/8e/57/a50162f3d29feb979ab6347c6debda506dfb525bcff3c50dd17606651c7e/scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
-      - pypi: https://files.pythonhosted.org/packages/91/f0/1477766333ca59fac002bf8a87d3774975d5e87081b43ef1e99e10c93f2e/tangermeme-1.6.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/94/80/1d27f7084b983b7cfd1fb35e65a38276d9eddfdcdabc0922bb26cf9521bc/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/96/f0/840936444ce5ea38e8fcb21f2c5f54a14fa261ca9342b140617876dda12e/figwig-0.3.2-py3-none-any.whl
@@ -227,6 +227,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/wheel-0.48.0-pyhd8ed1ab_0.conda
       - pypi: git+https://github.com/jmschrei/cherimoya.git?rev=05e730d32e89db1ca949448e4804de53e1d75bbd#05e730d32e89db1ca949448e4804de53e1d75bbd
+      - pypi: git+https://github.com/jmschrei/tangermeme.git?rev=9b98744303034212be75cfdeaf746f503ea74541#9b98744303034212be75cfdeaf746f503ea74541
       - pypi: git+https://github.com/kundajelab/tfmodisco.git?rev=48e0f87e08bcc6bff973d6cd6b08ad6a94f3eb51#48e0f87e08bcc6bff973d6cd6b08ad6a94f3eb51
       - pypi: git+https://github.com/macs3-project/MACS.git?rev=1479c3c17eb2b4b0594f390d819395a0930c0bab#1479c3c17eb2b4b0594f390d819395a0930c0bab
       - pypi: https://download-r2.pytorch.org/whl/cu126/torch-2.14.1%2Bcu126-cp312-cp312-manylinux_2_28_x86_64.whl
@@ -303,7 +304,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/8d/59/b4572118e098ac8e46e399a1dd0f2d85403ce8bbaad9ec79373ed6badaf9/PySocks-1.7.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/8e/57/a50162f3d29feb979ab6347c6debda506dfb525bcff3c50dd17606651c7e/scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/8f/16/73727675941ab8e6ffd86ca3a4b7b47065edcca7a997920b831f8147c99d/nvidia_cufft_cu12-11.3.0.4-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
-      - pypi: https://files.pythonhosted.org/packages/91/f0/1477766333ca59fac002bf8a87d3774975d5e87081b43ef1e99e10c93f2e/tangermeme-1.6.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/94/80/1d27f7084b983b7cfd1fb35e65a38276d9eddfdcdabc0922bb26cf9521bc/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/96/f0/840936444ce5ea38e8fcb21f2c5f54a14fa261ca9342b140617876dda12e/figwig-0.3.2-py3-none-any.whl
@@ -2117,6 +2117,37 @@ packages:
   - furo>=2024.1 ; extra == 'docs'
   - sphinx-copybutton>=0.5 ; extra == 'docs'
   requires_python: '>=3.10'
+- pypi: git+https://github.com/jmschrei/tangermeme.git?rev=9b98744303034212be75cfdeaf746f503ea74541#9b98744303034212be75cfdeaf746f503ea74541
+  name: tangermeme
+  version: 1.6.0
+  requires_dist:
+  - figwig>=0.3.2
+  - joblib>=1.3
+  - matplotlib>=3.7
+  - memelite>=0.2
+  - numba>=0.58
+  - numpy>=1.23
+  - pandas>=2.0
+  - pyfaidx>=0.7.2.1
+  - scikit-learn>=1.3
+  - scipy>=1.10
+  - torch>=2.0
+  - tqdm>=4.65
+  - build>=1.0 ; extra == 'dev'
+  - captum>=0.5.0 ; extra == 'dev'
+  - mpld3>=0.5 ; extra == 'dev'
+  - pybigtools>=0.2.5,<0.3 ; extra == 'dev'
+  - pytest>=7.0 ; extra == 'dev'
+  - ruff>=0.4 ; extra == 'dev'
+  - twine>=4.0 ; extra == 'dev'
+  - jinja2>=3.1.3 ; extra == 'docs'
+  - jupyter>=1.0 ; extra == 'docs'
+  - nbconvert>=7.0 ; extra == 'docs'
+  - nbsphinx>=0.9 ; extra == 'docs'
+  - sphinx-rtd-theme>=2.0 ; extra == 'docs'
+  - sphinx>=7.0 ; extra == 'docs'
+  - mpld3>=0.5 ; extra == 'interactive'
+  requires_python: '>=3.10'
 - pypi: git+https://github.com/kundajelab/tfmodisco.git?rev=48e0f87e08bcc6bff973d6cd6b08ad6a94f3eb51#48e0f87e08bcc6bff973d6cd6b08ad6a94f3eb51
   name: modisco
   version: 2.6.0
@@ -3578,38 +3609,6 @@ packages:
   requires_dist:
   - nvidia-nvjitlink-cu12
   requires_python: '>=3'
-- pypi: https://files.pythonhosted.org/packages/91/f0/1477766333ca59fac002bf8a87d3774975d5e87081b43ef1e99e10c93f2e/tangermeme-1.6.0-py3-none-any.whl
-  name: tangermeme
-  version: 1.6.0
-  sha256: 3209febe10f97c991335dc8cd4555a2d5081cadfacc1903edddea8859b43048a
-  requires_dist:
-  - figwig>=0.1.0
-  - joblib>=1.3
-  - matplotlib>=3.7
-  - memelite>=0.2
-  - numba>=0.58
-  - numpy>=1.23
-  - pandas>=2.0
-  - pyfaidx>=0.7.2.1
-  - scikit-learn>=1.3
-  - scipy>=1.10
-  - torch>=2.0
-  - tqdm>=4.65
-  - build>=1.0 ; extra == 'dev'
-  - captum>=0.5.0 ; extra == 'dev'
-  - mpld3>=0.5 ; extra == 'dev'
-  - pybigtools>=0.2.5,<0.3 ; extra == 'dev'
-  - pytest>=7.0 ; extra == 'dev'
-  - ruff>=0.4 ; extra == 'dev'
-  - twine>=4.0 ; extra == 'dev'
-  - jinja2>=3.1.3 ; extra == 'docs'
-  - jupyter>=1.0 ; extra == 'docs'
-  - nbconvert>=7.0 ; extra == 'docs'
-  - nbsphinx>=0.9 ; extra == 'docs'
-  - sphinx-rtd-theme>=2.0 ; extra == 'docs'
-  - sphinx>=7.0 ; extra == 'docs'
-  - mpld3>=0.5 ; extra == 'interactive'
-  requires_python: '>=3.10'
 - pypi: https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl
   name: urllib3
   version: 2.8.0

@@ -88,7 +88,7 @@ pytorch-lightning = "==2.6.6"
 pyyaml = "==6.0.4"
 seaborn = "==0.13.2"
 sympy = "==1.14.0"
-tangermeme = "==1.6.0"
+tangermeme = { git = "https://github.com/jmschrei/tangermeme.git", rev = "9b98744303034212be75cfdeaf746f503ea74541" }
 torchinfo = "==1.8.0"
 torchmetrics = "==1.9.0"
 typing-extensions = "==4.16.0"
