@@ -115,7 +115,7 @@ def build_parser():
         "--num_threads",
         type=int,
         default=4,
-        help="PyTorch and numba CPU threads of the training process.",
+        help="PyTorch CPU threads of the training process.",
     )
     parser.add_argument("--dtype", default="float32")
     parser.add_argument("--device", default="cuda")
@@ -162,17 +162,16 @@ def main():
 
     os.environ["TORCH_CUDNN_V8_API_ENABLED"] = "1"
 
-    from cpu_threads import limit_cpu_threads
-
-    # Before any data loads, so PyTorch starts its thread pool at this size.
-    limit_cpu_threads(args.num_threads)
-
     import lightning
     import torch
     from cherimoya import Cherimoya
     from cherimoya.io import PeakGenerator, normalize_signal_groups
     from cherimoya.training import fit
     from tangermeme.io import _interleave_loci, extract_loci
+
+    # Before any data loads, so PyTorch starts its thread pool at this size.
+    if args.num_threads is not None:
+        torch.set_num_threads(args.num_threads)
 
     lightning.seed_everything(args.random_state, verbose=False)
 
